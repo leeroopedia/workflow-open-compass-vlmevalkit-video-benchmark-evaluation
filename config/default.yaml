@@ -1,0 +1,43 @@
+# Video Benchmark Evaluation Configuration
+# See README.md for detailed parameter descriptions.
+
+# Model configuration
+model:
+  name: "Video-LLaVA-7B"         # Model name from supported registry
+  # model_path: null              # Override default model path (optional)
+
+# Dataset configuration
+dataset:
+  name: "MVBench_8frame"          # Dataset name with frame config suffix
+  # Available examples:
+  #   MVBench_8frame, MVBench_64frame
+  #   Video-MME_8frame, Video-MME_1fps, Video-MME_1fps_subs
+  #   MMBench_Video_8frame_nopack, MMBench_Video_8frame_pack
+  #   LongVideoBench_8frame, LongVideoBench_64frame
+  #   MLVU_8frame, MLVU_64frame
+  #   TempCompass_8frame
+
+# Frame sampling (overrides dataset defaults if set)
+frame_sampling:
+  nframe: 0                       # Number of frames to sample (0 = use dataset default)
+  fps: -1.0                       # Frames per second (-1 = use dataset default)
+  # Only one of nframe or fps should be active
+
+# Inference settings
+inference:
+  work_dir: "outputs"             # Directory for predictions and results
+  api_nproc: 4                    # Parallel API call threads
+  use_vllm: false                 # Enable vLLM acceleration
+  verbose: false                  # Verbose output during inference
+
+# Evaluation settings
+evaluation:
+  judge_model: "chatgpt-0125"     # LLM judge for open-ended scoring
+  judge_nproc: 4                  # Parallel judge API calls
+  mode: "all"                     # "all" = infer+eval, "infer" = inference only, "eval" = eval only
+  reuse: false                    # Reuse existing prediction files
+
+# Environment
+env:
+  data_root: null                 # Override LMUData path (default: ~/LMUData)
+  use_modelscope: false           # Download datasets from ModelScope instead of HuggingFace
